@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A. Aisshwarya | CSE student</title>
+  <meta name="description" content="Portfolio of A. Aisshwarya, a CSE student at Meenakshi Sundararajan College of Engineering, Anna University.">
+  <link rel="icon" href="assets/decor/star-stack.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Shrikhand&family=Space+Mono&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <!--
+      First screen. Everything sits on a 1600 x 1200 stage, the size of preview.jpg.
+      --x / --y = centre of the item, --w = width, --r = rotation.
+    -->
+    <section class="hero" aria-label="Introduction">
+      <div class="stage">
+        <h1 class="name">Aisshwarya</h1>
+        <img class="item" src="assets/box/box.png" alt="" style="--x:592; --y:722; --w:1002">
+
+        <!-- Loose decoration around the box -->
+        <img class="item" src="assets/decor/star-red.png" alt="" style="--x:190; --y:75; --w:150">
+        <img class="item" src="assets/decor/clips/clip-07.png" alt="" style="--x:950; --y:60; --w:78">
+        <img class="item" src="assets/decor/sparkles.png" alt="" style="--x:1107; --y:120; --w:66; --r:8deg">
+        <img class="item" src="assets/decor/star-red.png" alt="" style="--x:995; --y:214; --w:120; --r:5deg">
+        <img class="item" src="assets/decor/tape-red.png" alt="" style="--x:230; --y:249; --w:160; --r:-38deg">
+        <img class="item" src="assets/decor/star-stack.png" alt="" style="--x:83; --y:328; --w:108; --r:-8deg">
+        <img class="item" src="assets/decor/star-stack.png" alt="" style="--x:84; --y:1133; --w:112; --r:8deg">
+        <img class="item" src="assets/stickers/sticker-02.png" alt="" style="--x:1082; --y:305; --w:136; --r:8deg">
+        <img class="item" src="assets/stickers/sticker-06.png" alt="" style="--x:1500; --y:160; --w:148; --r:-8deg">
+        <img class="item" src="assets/decor/clips/clip-19.png" alt="" style="--x:1545; --y:382; --w:74; --r:-10deg">
+        <img class="item" src="assets/decor/clips/clip-19.png" alt="" style="--x:1012; --y:1148; --w:74; --r:5deg">
+
+        <!-- Small things inside the box -->
+        <img class="item" src="assets/decor/star-stack.png" alt="" style="--x:565; --y:515; --w:70; --r:-4deg">
+        <img class="item" src="assets/decor/clips/clip-18.png" alt="" style="--x:836; --y:500; --w:56; --r:8deg">
+        <img class="item" src="assets/decor/clips/clip-09.png" alt="" style="--x:549; --y:645; --w:45; --r:12deg">
+        <img class="item" src="assets/decor/clips/clip-18.png" alt="" style="--x:346; --y:715; --w:50; --r:8deg">
+        <img class="item" src="assets/decor/star-red.png" alt="" style="--x:570; --y:720; --w:75; --r:-8deg">
+        <img class="item" src="assets/decor/clips/clip-02.png" alt="" style="--x:651; --y:725; --w:58; --r:-33deg">
+
+        <!-- Clickable objects. --lx / --ly = centre of the label. -->
+        <nav aria-label="Sections">
+          <a class="object" href="#about" style="--lx:420; --ly:665">
+            <img class="item" src="assets/stickers/sticker-01.png" alt="" style="--x:420; --y:545; --w:178; --r:-5deg">
+            <span class="label">About</span>
+          </a>
+          <a class="object" href="#projects" style="--lx:710; --ly:665">
+            <img class="item" src="assets/objects/obj-projects.png" alt="" style="--x:715; --y:558; --w:262; --r:5deg">
+            <span class="label">Projects</span>
+          </a>
+          <a class="object" href="#skills" style="--lx:420; --ly:965">
+            <img class="item" src="assets/objects/obj-skills.png" alt="" style="--x:418; --y:848; --w:164; --r:-5deg">
+            <span class="label">Skills</span>
+          </a>
+          <a class="object" href="#experience" style="--lx:625; --ly:945">
+            <img class="item" src="assets/objects/obj-experience.png" alt="" style="--x:617; --y:840; --w:186; --r:5deg">
+            <span class="label">Experience</span>
+          </a>
+          <a class="object" href="#certifications" style="--lx:810; --ly:830">
+            <img class="item" src="assets/tickets/ticket-10.png" alt="" style="--x:790; --y:744; --w:190; --r:-10deg">
+            <span class="label">Certificates</span>
+          </a>
+          <a class="object" href="mailto:aisshwaryaa8@gmail.com" style="--lx:810; --ly:1030">
+            <img class="item" src="assets/stickers/sticker-11.png" alt="" style="--x:818; --y:947; --w:130; --r:8deg">
+            <span class="label">Contact</span>
+          </a>
+        </nav>
+
+        <!-- ID card -->
+        <div class="id-card">
+          <img class="id-holder" src="assets/id-card/id-holder.png" alt="">
+          <!--
+            YOUR PHOTO: put the file in assets/id-card/, then replace the img below with
+            <img class="id-photo is-photo" src="assets/id-card/YOUR-FILE.jpg" alt="Aisshwarya A">
+            "is-photo" crops any photo to a neat rounded portrait.
+          -->
+          <img class="id-photo" src="assets/id-card/photo-placeholder.png" alt="">
+          <p class="id-name">Aisshwarya A</p>
+          <p class="id-role">CSE student</p>
+        </div>
+
+        <!-- Decoration that overlaps the ID card -->
+        <img class="item" src="assets/decor/star-red.png" alt="" style="--x:1070; --y:465; --w:70">
+        <img class="item" src="assets/decor/sparkles.png" alt="" style="--x:1550; --y:700; --w:58; --r:-8deg">
+        <img class="item" src="assets/decor/star-red.png" alt="" style="--x:1535; --y:930; --w:104; --r:5deg">
+        <img class="item" src="assets/stickers/sticker-07.png" alt="" style="--x:1130; --y:1071; --w:148; --r:8deg">
+        <img class="item" src="assets/stickers/sticker-09.png" alt="" style="--x:1360; --y:1041; --w:186; --r:-6deg">
+        <img class="item" src="assets/tickets/ticket-09.png" alt="" style="--x:1502; --y:1138; --w:198; --r:-8deg">
+      </div>
+    </section>
+  </main>
+</body>
+</html>
