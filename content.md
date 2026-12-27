@@ -23,7 +23,7 @@ Objective: To build innovative, efficient and user-centred software that solves 
 C, Python, Java (introductory), teamwork, leadership, communication, MS Word, PowerPoint
 
 ## Certifications
-IBM Getting Started with AI (SkillsBuild); Python for Beginners (Scaler Topics); Python Basic (HackerRank)
+IBM Getting Started with AI (SkillsBuild); Python for Beginners (Scaler Topics); Python Basic (HackerRank); Programming in Java, 81% (Silver + Elite); AI in the Workplace Job Simulation, Forage
 
 ## Participation
 GSSOC open-source contributions; HackgenIX (Sathyabama); HACKINTYM'26; India AI Impact Buildathon (HCL GUVI); conducted a school quiz at Prakruti

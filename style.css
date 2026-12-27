@@ -2,6 +2,8 @@
   --green: #046813;
   --green-dark: #045c14;
   --yellow: #fec851;
+  --pink: #d682a7;
+  --orange: #f88e42;
   --navy: #23307a;
 
   --font-name: "Shrikhand", "Luckiest Guy", serif;
@@ -11,6 +13,15 @@
 
   /* One stage pixel. The 1600 x 1200 stage always fits the window. */
   --u: min(100vw / 1600, 100vh / 1200);
+
+  /* Height of a folder tab. The top one overlaps the first screen. */
+  --tab-h: 64px;
+
+  --stripes: repeating-linear-gradient(
+    90deg,
+    var(--green-dark) 0 calc(41 * var(--u)),
+    var(--green) calc(41 * var(--u)) calc(80 * var(--u))
+  );
 }
 
 @supports (height: 100svh) {
@@ -28,15 +39,12 @@ body {
 
 /* ---------- First screen ---------- */
 
+/* The folders start right where this ends. By default there is room under the
+   whole box for the first folder's tab; wide windows are handled further down. */
 .hero {
-  min-height: 100vh;
-  min-height: 100svh;
+  height: calc(1250 * var(--u) + var(--tab-h));
   overflow: hidden;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--green-dark) 0 calc(41 * var(--u)),
-    var(--green) calc(41 * var(--u)) calc(80 * var(--u))
-  );
+  background: var(--stripes);
 }
 
 .stage {
@@ -263,4 +271,382 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .id-flip { transition: none; }
+}
+
+/* ---------- Stacked folders ---------- */
+
+.folders {
+  --tab-w: clamp(236px, 44vw, 480px);
+  --side: clamp(18px, 5vw, 72px);
+  --tab-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 64' preserveAspectRatio='none'%3E%3Cpath d='M0 64C22 64 20 40 26 22 31 6 38 0 54 0H346C362 0 369 6 374 22 380 40 378 64 400 64Z'/%3E%3C/svg%3E");
+  position: relative;
+  overflow-x: clip;
+}
+
+/* Wide windows: the first screen fills the window exactly, and the first tab
+   stands in the space to the left of the box (its flap starts at stage x 270). */
+@media (min-aspect-ratio: 3/2) and (min-width: 1150px) {
+  .hero { height: calc(1200 * var(--u)); }
+  .folder:first-child { --tab-w: min(44vw, 480px, 50vw - 545 * var(--u)); }
+}
+
+/* .folder itself never moves, only the sheet inside it does. That keeps the
+   hover area still, so a rising folder can't slip away from the pointer. */
+.folder {
+  position: relative;
+  scroll-margin-top: calc(var(--tab-h) + 20px);
+}
+
+.folder-sheet {
+  position: relative;
+  isolation: isolate;
+  padding-top: 86px;
+  transition: transform .45s cubic-bezier(.2, .8, .2, 1);
+}
+
+.folder:not(.is-open) { cursor: pointer; }
+
+/* Fills the gap underneath when the sheet rises. */
+.folder-sheet::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: var(--c);
+}
+
+/* Back of the folder: tab, a band of colour, then the paper inside. */
+.folder-back {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--back) 14px, #e4e0d8 14px, #faf8f3 24px);
+  filter: drop-shadow(0 -4px 7px rgb(0 0 0 / .25));
+  --back: color-mix(in srgb, var(--c) 86%, white);
+}
+
+.folder-back::before,
+.folder-front::before {
+  content: "";
+  position: absolute;
+  -webkit-mask: var(--tab-shape) 0 0 / 100% 100% no-repeat;
+  mask: var(--tab-shape) 0 0 / 100% 100% no-repeat;
+}
+
+.folder-back::before {
+  bottom: calc(100% - 1px);
+  width: var(--tab-w);
+  height: var(--tab-h);
+  background: var(--back);
+}
+
+.folder h2 { margin: 0; }
+
+.folder-tab {
+  position: absolute;
+  top: calc(-1 * var(--tab-h));
+  width: var(--tab-w);
+  height: calc(var(--tab-h) + 14px);
+  padding: 8px clamp(30px, 4vw, 48px) 0;
+  border: 0;
+  background: none;
+  color: var(--navy);
+  font: 400 clamp(21px, 2.6vw, 34px) / 1 var(--font-title);
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.folder-tab::after { content: "+"; }
+.is-open .folder-tab::after { content: "\2013"; }
+
+.folder-tab:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: -8px;
+  border-radius: 18px;
+}
+
+.tab-left .folder-back::before,
+.tab-left .folder-tab { left: 0; }
+.tab-right .folder-back::before,
+.tab-right .folder-tab { right: 0; }
+
+/* Front of the folder: stands taller on the side away from the tab. */
+.folder-front {
+  position: relative;
+  min-height: 120px;
+  background: var(--c);
+}
+
+.folder-front::before {
+  bottom: calc(100% - 1px);
+  height: 52px;
+  background: var(--c);
+}
+.tab-left .folder-front::before { left: calc(var(--tab-w) - 24px); right: -60px; }
+.tab-right .folder-front::before { right: calc(var(--tab-w) - 24px); left: -60px; }
+
+/* Things peeking out while a folder is closed. */
+.folder-peek {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity .25s ease;
+}
+
+.folder-peek img {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: auto;
+  transform: rotate(var(--r));
+  filter: drop-shadow(3px 5px 5px rgb(0 0 0 / .3));
+  transition: translate .45s cubic-bezier(.2, .8, .2, 1);
+}
+
+.folder-peek .mini {
+  padding: 9px 9px 0;
+  background: #fff;
+}
+
+.is-open .folder-peek { opacity: 0; }
+
+@media (hover: hover) {
+  .folder:not(.is-open):hover .folder-sheet { transform: translateY(-30px); }
+  .folder:not(.is-open):hover .folder-peek img { translate: 0 -14px; }
+}
+.folder:not(.is-open):has(.folder-tab:focus-visible) .folder-sheet { transform: translateY(-30px); }
+
+/* Contents: height animates from 0 to whatever the content needs. */
+.folder-content {
+  position: relative;
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows .55s cubic-bezier(.3, .1, .2, 1), visibility .55s;
+}
+.is-open .folder-content { grid-template-rows: 1fr; visibility: visible; }
+
+.folder-inner {
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 28px;
+  align-items: start;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--side);
+}
+/* Spacers rather than padding, so a closed folder can shrink to nothing.
+   The bottom one leaves room for the next folder's tab. */
+.folder-inner::before,
+.folder-inner::after { content: ""; grid-column: 1 / -1; }
+.folder-inner::before { height: 6px; }
+.folder-inner::after { height: calc(var(--tab-h) + 24px); }
+
+/* ---------- Papers and photos inside the folders ---------- */
+
+.paper,
+.photo {
+  margin: 0;
+  background: #fdfbf6;
+  box-shadow: 3px 6px 12px rgb(0 0 0 / .22);
+  color: #333;
+  line-height: 1.6;
+}
+
+.paper { padding: 26px 28px 28px; }
+
+.paper h3,
+.photo h3 {
+  margin: 0;
+  color: var(--navy);
+  font: 400 24px / 1.15 var(--font-title);
+  text-transform: uppercase;
+}
+
+.paper p,
+.photo p { margin: 8px 0 0; }
+.paper .lead { font-size: 19px; }
+
+.entries { margin: 0; }
+.entries > div { margin-top: 18px; }
+.entries dt { color: var(--navy); font-weight: 700; }
+.entries dd { margin: 2px 0 0; }
+.entries .when { font-size: 14px; }
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tags li {
+  padding: 4px 14px;
+  border: 2px solid var(--navy);
+  border-radius: 9px;
+  color: var(--navy);
+}
+
+.photo { padding: 14px 14px 20px; }
+.photo figcaption { padding: 16px 6px 0; }
+.photo > img { display: block; width: 100%; height: auto; }
+
+.no-picture {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  border: 2px dashed var(--navy);
+  color: var(--navy);
+  text-align: center;
+}
+
+/* These hold two columns at most. */
+#about .folder-inner,
+#projects .folder-inner,
+#experience .folder-inner { grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); }
+
+/* SkillScope: a pile of three pictures to flip through. */
+.skillscope {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.flipper-pile {
+  display: grid;
+  margin: 12px;
+  cursor: pointer;
+}
+
+.shot {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 4;
+  padding: 14px;
+  background: #fff;
+  object-fit: contain;
+  box-shadow: 2px 5px 12px rgb(0 0 0 / .25);
+  transition: transform .5s cubic-bezier(.3, .1, .2, 1), opacity .4s ease;
+}
+.shot:nth-child(1) { z-index: 3; }
+.shot:nth-child(2) { z-index: 2; }
+.shot:nth-child(3) { z-index: 1; }
+.shot.is-next { transform: rotate(1.6deg); }
+.shot.is-next + .is-next { transform: rotate(-1.4deg); }
+.shot.is-past { transform: translateX(-28%) rotate(-9deg); opacity: 0; pointer-events: none; }
+
+.flipper-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 18px;
+}
+.flipper-status {
+  margin: 0;
+  min-width: 0;
+  flex: 0 1 400px;
+  color: var(--navy);
+  text-align: center;
+  line-height: 1.4;
+}
+.flipper-controls button {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  font: 400 22px / 1 var(--font-label);
+  cursor: pointer;
+}
+.flipper-controls button:hover { background: var(--yellow); color: var(--navy); }
+.flipper-controls button:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+
+@media (max-width: 760px) {
+  .skillscope { grid-template-columns: minmax(0, 1fr); }
+  .flipper-pile { margin: 6px; }
+  .shot { padding: 8px; }
+  .paper { padding: 20px; }
+  .folder-peek img { width: calc(var(--w) * .72); }
+}
+
+/* ---------- Contact ---------- */
+
+.contact {
+  position: relative;
+  padding: 120px 20px 110px;
+  background: var(--stripes);
+}
+
+.contact-card {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 58px clamp(20px, 6vw, 60px) 44px;
+  background: #fdfbf6;
+  box-shadow: 6px 14px 22px rgb(0 0 0 / .35);
+}
+
+.contact-tape {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  width: 170px;
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+.contact h2 {
+  margin: 0 0 18px;
+  font: 400 clamp(38px, 6vw, 60px) / 1 var(--font-title);
+  text-transform: uppercase;
+}
+
+.contact ul { margin: 0; padding: 0; list-style: none; }
+
+.contact a {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  padding: 14px 8px;
+  border-top: 2px solid var(--navy);
+  color: #333;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.contact a span {
+  width: 112px;
+  color: var(--navy);
+  font: 400 22px / 1.2 var(--font-title);
+  text-transform: uppercase;
+}
+.contact a:hover { background: var(--yellow); }
+.contact a:focus-visible { outline: 3px solid var(--navy); outline-offset: -3px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folder-sheet,
+  .folder-peek,
+  .folder-peek img,
+  .folder-content,
+  .shot { transition: none; }
 }
