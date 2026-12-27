@@ -8,8 +8,9 @@
   <link rel="icon" href="assets/decor/star-stack.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Shrikhand&family=Space+Mono&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Luckiest+Guy&family=Shrikhand&family=Space+Mono&display=swap">
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <main>
@@ -30,8 +31,8 @@
         <img class="item" src="assets/decor/tape-red.png" alt="" style="--x:230; --y:250; --w:170; --r:-35deg">
         <img class="item" src="assets/decor/star-stack.png" alt="" style="--x:85; --y:330; --w:115; --r:-10deg">
         <img class="item" src="assets/decor/star-stack.png" alt="" style="--x:85; --y:1130; --w:120; --r:14deg">
-        <img class="item" src="assets/stickers/sticker-02.png" alt="" style="--x:1085; --y:305; --w:140; --r:9deg">
-        <img class="item" src="assets/stickers/sticker-06.png" alt="" style="--x:1500; --y:160; --w:150; --r:-12deg">
+        <img class="item" src="assets/stickers/sticker-14.png" alt="" style="--x:1085; --y:305; --w:170; --r:9deg">
+        <img class="item" src="assets/decor/binder-clip.png" alt="" style="--x:1500; --y:160; --w:140; --r:-12deg">
         <img class="item" src="assets/decor/clips/clip-19.png" alt="" style="--x:1545; --y:380; --w:80; --r:-15deg">
         <img class="item" src="assets/decor/clips/clip-18.png" alt="" style="--x:1012; --y:1150; --w:75; --r:5deg">
 
@@ -46,7 +47,7 @@
         <!-- Clickable objects. --lx / --ly = centre of the label. -->
         <nav aria-label="Sections">
           <a class="object" href="#about" style="--lx:420; --ly:665">
-            <img class="item" src="assets/stickers/sticker-01.png" alt="" style="--x:420; --y:545; --w:180; --r:-8deg">
+            <img class="item" src="assets/objects/obj-about.png" alt="" style="--x:420; --y:570; --w:230; --r:-8deg">
             <span class="label">About</span>
           </a>
           <a class="object" href="#projects" style="--lx:710; --ly:665">
@@ -71,25 +72,42 @@
           </a>
         </nav>
 
-        <!-- ID card -->
+        <!--
+          ID card. The lanyard stays still and only the card turns, so the same
+          picture is used in layers and style.css shows the right part of each.
+        -->
         <div class="id-card">
-          <img class="id-holder" src="assets/id-card/id-holder.png" alt="">
-          <!--
-            YOUR PHOTO: put the file in assets/id-card/, then replace the img below with
-            <img class="id-photo is-photo" src="assets/id-card/YOUR-FILE.jpg" alt="Aisshwarya A">
-            "is-photo" crops any photo to a neat rounded portrait.
-          -->
-          <img class="id-photo" src="assets/id-card/photo-placeholder.png" alt="">
-          <p class="id-name">Aisshwarya A</p>
-          <p class="id-role">CSE student</p>
+          <img class="id-holder id-strap" src="assets/id-card/id-holder.png" alt="">
+          <button class="id-button" type="button" aria-expanded="false" aria-controls="id-back" aria-label="Flip ID card to see a fun fact"></button>
+          <div class="id-flip">
+            <div class="id-face id-front">
+              <img class="id-holder" src="assets/id-card/id-holder.png" alt="">
+              <!--
+                YOUR PHOTO: put the file in assets/id-card/, then replace the img below with
+                <img class="id-photo is-photo" src="assets/id-card/YOUR-FILE.jpg" alt="Aisshwarya A">
+                "is-photo" crops any photo to a neat rounded portrait.
+              -->
+              <img class="id-photo" src="assets/id-card/photo-placeholder.png" alt="">
+              <p class="id-name">Aisshwarya A</p>
+              <p class="id-role">CSE student</p>
+              <img class="item" src="assets/stickers/sticker-09.png" alt="" style="--x:280; --y:1040; --w:190; --r:-7deg">
+            </div>
+            <div class="id-face id-back" id="id-back" aria-hidden="true">
+              <img class="id-holder" src="assets/id-card/id-holder.png" alt="">
+              <div class="id-fact">
+                <h2>Fun fact</h2>
+                <p>I built at a 30-hour hackathon, <strong>HACKINTYM'26</strong>.</p>
+              </div>
+            </div>
+          </div>
+          <img class="id-holder id-hook" src="assets/id-card/id-holder.png" alt="">
         </div>
 
         <!-- Decoration that overlaps the ID card -->
         <img class="item" src="assets/decor/star-red.png" alt="" style="--x:1070; --y:465; --w:70">
         <img class="item" src="assets/decor/sparkles.png" alt="" style="--x:1545; --y:700; --w:60; --r:-12deg">
         <img class="item" src="assets/decor/star-red.png" alt="" style="--x:1535; --y:930; --w:100; --r:-8deg">
-        <img class="item" src="assets/stickers/sticker-07.png" alt="" style="--x:1130; --y:1070; --w:150; --r:10deg">
-        <img class="item" src="assets/stickers/sticker-09.png" alt="" style="--x:1360; --y:1040; --w:190; --r:-7deg">
+        <img class="item" src="assets/stickers/sticker-13.png" alt="" style="--x:1130; --y:1070; --w:150; --r:10deg">
         <img class="item" src="assets/tickets/ticket-09.png" alt="" style="--x:1500; --y:1140; --w:200; --r:-8deg">
       </div>
     </section>

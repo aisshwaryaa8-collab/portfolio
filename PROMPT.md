@@ -1,6 +1,6 @@
 Read content.md, look at preview.jpg and the assets and assets/references folders.
 Build a portfolio with plain HTML, CSS and JavaScript. Colours: background #046813, folders #fec851 #d682a7 #f88e42, title navy #23307a.
-Fonts: Luckiest Guy (titles), Space Mono (labels). Never use anything in assets/unused.
+Fonts: Shrikhand (big name on the first screen), DM Serif Display with normal capitals (the six box labels: About, Projects, Skills, Experience, Certificates, Contact), Luckiest Guy (titles and ID card name), Space Mono (small text). Never use anything in assets/unused.
 
 Build in this order and stop after each step so I can check it:
 1. First screen as in preview.jpg: name, box with clickable objects, ID card. The star is a placeholder for my photo; make it easy to swap.

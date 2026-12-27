@@ -7,6 +7,7 @@
   --font-name: "Shrikhand", "Luckiest Guy", serif;
   --font-title: "Luckiest Guy", "Arial Black", sans-serif;
   --font-label: "Space Mono", monospace;
+  --font-object: "DM Serif Display", Georgia, serif;
 
   /* One stage pixel. The 1600 x 1200 stage always fits the window. */
   --u: min(100vw / 1600, 100vh / 1200);
@@ -90,8 +91,7 @@ body {
   padding: calc(6 * var(--u)) calc(18 * var(--u)) calc(8 * var(--u));
   border-radius: calc(11 * var(--u));
   background: #fff;
-  font: 400 calc(32 * var(--u)) / calc(34 * var(--u)) var(--font-title);
-  text-transform: uppercase;
+  font: 400 calc(36 * var(--u)) / calc(34 * var(--u)) var(--font-object);
   white-space: nowrap;
   transform: translate(-50%, -50%);
   transition: background-color .25s ease;
@@ -128,14 +128,70 @@ body {
   top: 0;
   width: calc(440 * var(--u));
   text-align: center;
+  perspective: calc(1800 * var(--u));
+  perspective-origin: 50% calc(738 * var(--u));
 }
 
 .id-holder {
   display: block;
   width: 100%;
   height: auto;
+}
+
+/* Lanyard above the card's top edge (35.1% down the picture), behind the card. */
+.id-strap { clip-path: inset(0 0 64.8% 0); }
+
+/* Tip of the hook, in front of the card. */
+.id-hook {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(51.6% 35.1%, 55.1% 35.1%, 55.1% 38%, 53% 39.2%, 50% 39.5%, 46.8% 39.2%, 44.4% 37.8%, 50.8% 37.8%);
+  pointer-events: none;
+}
+
+/* The click area never turns, so it can't slip out from under the pointer. */
+.id-button {
+  position: absolute;
+  inset: calc(386 * var(--u)) 0 calc(4 * var(--u));
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  border-radius: calc(20 * var(--u));
+  background: none;
+  cursor: pointer;
+}
+
+.id-button:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+.id-flip {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform .8s cubic-bezier(.3, .1, .2, 1);
+}
+
+.id-button[aria-expanded="true"] + .id-flip { transform: rotateY(180deg); }
+
+/* Slight tilt on hover. Not on touch screens, where it would stick after a tap. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .id-button:hover + .id-flip { transform: rotateY(9deg); }
+  .id-button[aria-expanded="true"]:hover + .id-flip { transform: rotateY(189deg); }
+}
+
+.id-face {
+  position: absolute;
+  inset: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
   filter: drop-shadow(calc(10 * var(--u)) calc(20 * var(--u)) calc(10 * var(--u)) rgb(0 0 0 / .36));
 }
+
+.id-face .id-holder { clip-path: inset(35% 0 0 0); }
+
+.id-back { transform: rotateY(180deg); }
 
 .id-photo {
   position: absolute;
@@ -176,4 +232,35 @@ body {
   color: #333;
   font-size: calc(22 * var(--u));
   line-height: calc(36 * var(--u));
+}
+
+.id-fact {
+  position: absolute;
+  inset: calc(450 * var(--u)) calc(44 * var(--u)) calc(110 * var(--u));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(28 * var(--u));
+}
+
+.id-fact h2 {
+  margin: 0;
+  font: 400 calc(68 * var(--u)) / 1 var(--font-title);
+  text-transform: uppercase;
+}
+
+.id-fact p {
+  margin: 0;
+  color: #333;
+  font-size: calc(28 * var(--u));
+  line-height: 1.5;
+}
+
+.id-fact strong {
+  color: var(--navy);
+  font: 400 calc(40 * var(--u)) / 1.2 var(--font-title);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .id-flip { transition: none; }
 }
