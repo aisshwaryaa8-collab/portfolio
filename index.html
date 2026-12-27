@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Luckiest+Guy&family=Reenie+Beanie&family=Shrikhand&family=Space+Mono&display=swap">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
+  <script src="stickers.js" defer></script>
 </head>
 <body>
   <main>
@@ -362,6 +363,13 @@
       </section>
     </div>
 
+    <section class="stickers" id="stickers" aria-labelledby="stickers-title">
+      <div class="sticker-page">
+        <h2 id="stickers-title">Stickers</h2>
+        <p>Peel, drag and stick them anywhere</p>
+      </div>
+    </section>
+
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="contact-card">
         <img class="contact-tape" src="assets/decor/tape-red.png" alt="">
@@ -373,6 +381,47 @@
         </ul>
       </div>
     </section>
+
+    <!--
+      Stickers. They sit above the whole page, so they can be stuck anywhere on it.
+      data-home is where each one starts: "hero" (first screen, stickers.js finds
+      the empty space) or "stickers" (the sticker section, --x from its middle).
+      The --phone- values are used on narrow screens.
+    -->
+    <div class="sticker-layer">
+      <button class="sticker" type="button" data-sticker="star-silver" data-home="hero" style="--w:100; --phone-w:64; --r:14deg" aria-label="Silver star sticker. Drag it, or use the arrow keys, to stick it somewhere else.">
+        <span class="sticker-lift"><img src="assets/stickers-set/star-silver.png" width="111" height="100" alt=""></span>
+        <span class="sticker-hit"></span>
+      </button>
+      <button class="sticker" type="button" data-sticker="new-sticker2" data-home="hero" style="--w:160; --phone-w:84; --r:-6deg" aria-label="Keyboard sticker. Drag it, or use the arrow keys, to stick it somewhere else.">
+        <span class="sticker-lift"><img src="assets/stickers-set/new-sticker2.png" width="801" height="561" alt=""></span>
+        <span class="sticker-hit"></span>
+      </button>
+      <button class="sticker" type="button" data-sticker="star-colourful" data-home="stickers" style="--x:-410; --y:34%; --w:150; --phone-x:-98; --phone-y:39%; --phone-w:82; --r:-8deg" aria-label="Colourful star sticker. Drag it, or use the arrow keys, to stick it somewhere else.">
+        <span class="sticker-lift"><img src="assets/stickers-set/star-colourful.png" width="395" height="392" alt=""></span>
+        <span class="sticker-hit"></span>
+      </button>
+      <button class="sticker" type="button" data-sticker="cert-1" data-home="stickers" style="--x:375; --y:42%; --w:250; --phone-x:72; --phone-y:42%; --phone-w:136; --r:3deg" aria-label="Old computer that says hello sticker. Drag it, or use the arrow keys, to stick it somewhere else.">
+        <span class="sticker-lift"><img src="assets/stickers-set/cert-1.png" width="348" height="384" alt=""></span>
+        <span class="sticker-hit"></span>
+      </button>
+      <button class="sticker" type="button" data-sticker="star-red" data-home="stickers" style="--x:-330; --y:72%; --w:210; --phone-x:-84; --phone-y:58%; --phone-w:122; --r:10deg" aria-label="Red star sticker. Drag it, or use the arrow keys, to stick it somewhere else.">
+        <span class="sticker-lift"><img src="assets/stickers-set/star-red.png" width="284" height="200" alt=""></span>
+        <span class="sticker-hit"></span>
+      </button>
+      <button class="sticker" type="button" data-sticker="cert-2" data-home="stickers" style="--x:-75; --y:66%; --w:150; --phone-x:88; --phone-y:66%; --phone-w:82; --r:-6deg" aria-label="Undr ctrl key sticker. Drag it, or use the arrow keys, to stick it somewhere else.">
+        <span class="sticker-lift"><img src="assets/stickers-set/cert-2.png" width="810" height="809" alt=""></span>
+        <span class="sticker-hit"></span>
+      </button>
+      <button class="sticker" type="button" data-sticker="star-stack" data-home="stickers" style="--x:235; --y:80%; --w:150; --phone-x:62; --phone-y:85%; --phone-w:92; --r:-6deg" aria-label="Three stacked stars sticker. Drag it, or use the arrow keys, to stick it somewhere else.">
+        <span class="sticker-lift"><img src="assets/stickers-set/star-stack.png" width="160" height="158" alt=""></span>
+        <span class="sticker-hit"></span>
+      </button>
+      <button class="sticker" type="button" data-sticker="new-sticker1" data-home="stickers" style="--x:70; --y:44%; --w:155; --phone-x:-80; --phone-y:80%; --phone-w:88; --r:7deg" aria-label="GitHub logo sticker. Drag it, or use the arrow keys, to stick it somewhere else.">
+        <span class="sticker-lift"><img src="assets/stickers-set/new-sticker1.png" width="400" height="400" alt=""></span>
+        <span class="sticker-hit"></span>
+      </button>
+    </div>
   </main>
 </body>
 </html>

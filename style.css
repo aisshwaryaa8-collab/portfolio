@@ -423,6 +423,7 @@ body {
   .folder:not(.is-open):hover .folder-sheet { transform: translateY(-30px); }
   .folder:not(.is-open):hover .folder-peek img { translate: 0 -14px; }
 }
+.folder.is-raised:not(.is-open) .folder-sheet,
 .folder:not(.is-open):has(.folder-tab:focus-visible) .folder-sheet { transform: translateY(-30px); }
 
 /* Contents: height animates from 0 to whatever the content needs. */
@@ -710,6 +711,114 @@ body {
   .card dl { font-size: 16px; }
   .card-caption { flex-wrap: wrap; }
 }
+
+/* ---------- Stickers ---------- */
+
+.stickers {
+  position: relative;
+  padding: 110px 20px 40px;
+  background: var(--stripes);
+  overflow: clip;
+}
+
+.sticker-page {
+  max-width: 1120px;
+  height: clamp(640px, 78vh, 760px);
+  margin: 0 auto;
+  padding: 44px 24px;
+  background: radial-gradient(#cfc8b8 1.4px, transparent 1.6px) 0 0 / 26px 26px #fdfbf6;
+  box-shadow: 6px 14px 22px rgb(0 0 0 / .35);
+  text-align: center;
+}
+
+.sticker-page h2 {
+  margin: 0;
+  font: 400 clamp(38px, 6vw, 60px) / 1 var(--font-title);
+  text-transform: uppercase;
+}
+
+.sticker-page p {
+  margin: 8px 0 0;
+  font: 400 clamp(16px, 5.6vw, 34px) / 1 var(--font-hand);
+}
+
+/* The stickers lie on a clear sheet over the whole page. Only the stickers
+   themselves can be touched; everything around them works as if it weren't there. */
+main { position: relative; }
+.sticker-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  overflow: clip;
+  pointer-events: none;
+}
+
+/* stickers.js sets left and top (the sticker's middle). Sizes only ever shrink. */
+.sticker {
+  --px: min(1px, 100vw / 1180);
+  position: absolute;
+  width: min(var(--w) * var(--px), var(--room, 100vw));
+  padding: 0;
+  border: 0;
+  background: none;
+  transform: translate(-50%, -50%) rotate(var(--r));
+  visibility: hidden;
+  pointer-events: none;
+}
+.sticker.is-placed { visibility: visible; }
+/* Stuck inside a folder that has been closed again. */
+.sticker.is-placed.is-away { visibility: hidden; }
+
+@media (max-width: 760px) {
+  .sticker {
+    --px: min(1.15px, 100vw / 375);
+    width: min(var(--phone-w) * var(--px), var(--room, 100vw));
+  }
+}
+.sticker:focus-visible { outline: 3px solid var(--navy); outline-offset: 6px; box-shadow: 0 0 0 6px #fff; }
+
+/* Cut to the sticker's outline by stickers.js, so its empty corners never get
+   in the way of a button, a link or a finger that is scrolling. */
+.sticker-hit {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.sticker-hit:active { cursor: grabbing; }
+
+.sticker-lift {
+  --lift: 0;
+  --sway: 0deg;
+  position: relative;
+  display: block;
+  transform: rotate(var(--sway)) scale(calc(1 + .07 * var(--lift)));
+}
+.sticker-lift img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / .3));
+}
+
+/* Sticker Forge draws on a larger area, so the curl isn't cut off. It is only
+   shown while the sticker is moving. */
+.sticker-forge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  visibility: hidden;
+  filter: drop-shadow(0 calc(1px + 20px * var(--lift)) calc(2px + 14px * var(--lift)) rgb(0 0 0 / .3));
+}
+.sticker-shine { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sticker.is-live:not(.is-away) .sticker-shine { visibility: visible; }
+.sticker.is-live img { visibility: hidden; }
 
 /* ---------- Contact ---------- */
 

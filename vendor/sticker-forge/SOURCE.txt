@@ -1,0 +1,7 @@
+Sticker Forge by CatsJuice, MIT License (see LICENSE)
+https://github.com/CatsJuice/sticker-forge
+Commit 068caa49eef69745564a5debbc01bab3fcd31042, file public/embed/sticker-forge.iife.js
+Only the last line (a link to a missing source map) was removed.
+
+The file also contains three.js (https://threejs.org), MIT License,
+Copyright (c) 2010-2026 three.js authors. The same permission text applies.
