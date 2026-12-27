@@ -1,2 +1,8 @@
 assets/references/
 assets/unused/
+.agent/
+.agents/
+.claude/
+.codex/
+.gemini/
+.opencode/
