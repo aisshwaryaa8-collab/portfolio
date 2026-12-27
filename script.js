@@ -36,7 +36,7 @@ document.querySelectorAll('.object[href^="#"]').forEach((link) => {
 openFromHash(location.hash);
 
 // Placeholder for any project picture that is missing.
-document.querySelectorAll(".photo > img").forEach((img) => {
+document.querySelectorAll(".card-pic > img:not(.shot)").forEach((img) => {
   const usePlaceholder = () => {
     const box = document.createElement("div");
     box.className = "no-picture";
@@ -59,11 +59,24 @@ document.querySelectorAll(".flipper").forEach((flipper) => {
       shot.classList.toggle("is-next", i > current);
       shot.setAttribute("aria-hidden", i !== current);
     });
-    status.textContent = `${current + 1} of ${shots.length}: ${shots[current].dataset.caption}`;
+    status.innerHTML = `${current + 1} of ${shots.length}<span class="sr-only">: ${shots[current].dataset.caption}</span>`;
   }
 
   flipper.querySelector(".flip-prev").addEventListener("click", () => show(current - 1));
   flipper.querySelector(".flip-next").addEventListener("click", () => show(current + 1));
-  flipper.querySelector(".flipper-pile").addEventListener("click", () => show(current + 1));
   show(0);
+});
+
+// Project cards: click, tap, Enter or Space turns one over.
+document.querySelectorAll(".card").forEach((card) => {
+  const button = card.querySelector(".card-button");
+  card.addEventListener("click", (event) => {
+    // SkillScope's picture controls work without turning the card.
+    if (event.target.closest(".flipper-controls")) return;
+    const flipped = card.classList.toggle("is-flipped");
+    button.setAttribute("aria-expanded", flipped);
+    // The side facing away can't be tabbed to or read out.
+    card.querySelector(".card-front").inert = flipped;
+    card.querySelector(".card-back").inert = !flipped;
+  });
 });

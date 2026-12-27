@@ -10,6 +10,7 @@
   --font-title: "Luckiest Guy", "Arial Black", sans-serif;
   --font-label: "Space Mono", monospace;
   --font-object: "DM Serif Display", Georgia, serif;
+  --font-hand: "Reenie Beanie", "Segoe Print", cursive;
 
   /* One stage pixel. The 1600 x 1200 stage always fits the window. */
   --u: min(100vw / 1600, 100vh / 1200);
@@ -428,6 +429,7 @@ body {
 .folder-content {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 0fr;
   visibility: hidden;
   transition: grid-template-rows .55s cubic-bezier(.3, .1, .2, 1), visibility .55s;
@@ -436,7 +438,9 @@ body {
 
 .folder-inner {
   min-height: 0;
-  overflow: hidden;
+  /* The margin gives a turning project card room to swing. */
+  overflow: clip;
+  overflow-clip-margin: 60px;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
   gap: 28px;
@@ -453,10 +457,9 @@ body {
 .folder-inner::before { height: 6px; }
 .folder-inner::after { height: calc(var(--tab-h) + 24px); }
 
-/* ---------- Papers and photos inside the folders ---------- */
+/* ---------- Papers inside the folders ---------- */
 
-.paper,
-.photo {
+.paper {
   margin: 0;
   background: #fdfbf6;
   box-shadow: 3px 6px 12px rgb(0 0 0 / .22);
@@ -466,16 +469,14 @@ body {
 
 .paper { padding: 26px 28px 28px; }
 
-.paper h3,
-.photo h3 {
+.paper h3 {
   margin: 0;
   color: var(--navy);
   font: 400 24px / 1.15 var(--font-title);
   text-transform: uppercase;
 }
 
-.paper p,
-.photo p { margin: 8px 0 0; }
+.paper p { margin: 8px 0 0; }
 .paper .lead { font-size: 19px; }
 
 .entries { margin: 0; }
@@ -499,92 +500,215 @@ body {
   color: var(--navy);
 }
 
-.photo { padding: 14px 14px 20px; }
-.photo figcaption { padding: 16px 6px 0; }
-.photo > img { display: block; width: 100%; height: auto; }
+/* These hold two columns at most. */
+#about .folder-inner,
+#experience .folder-inner { grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); }
+
+/* ---------- Project cards ---------- */
+
+/* Hint above the cards: a handwritten sticky note. */
+.flip-hint {
+  position: relative;
+  isolation: isolate;
+  grid-column: 1 / -1;
+  justify-self: center;
+  margin: 6px 0 4px;
+  padding: 20px 40px 16px 34px;
+  /* The darker band is the sticky strip along the top. */
+  background: linear-gradient(#f3d565 0, #fbe382 13px, #ffeb99 60%, #ffefac);
+  border-bottom-right-radius: 70px 14px;
+  color: var(--navy);
+  font: 400 clamp(36px, 3.2vw, 42px) / 1 var(--font-hand);
+  -webkit-text-stroke: .5px currentColor;
+  text-align: center;
+  transform: rotate(-2deg);
+}
+
+/* Shadow that is deeper under the lifted bottom corner. */
+.flip-hint::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: 8px;
+  bottom: 9px;
+  width: 60%;
+  height: 24px;
+  box-shadow: 0 11px 10px rgb(0 0 0 / .42);
+  transform: rotate(3deg);
+}
+.flip-hint::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: inherit;
+  border-radius: inherit;
+  box-shadow: 1px 3px 6px rgb(0 0 0 / .2);
+}
+
+/* Every row takes the height of the tallest card, so all cards match. */
+.cards {
+  grid-column: 1 / -1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 32px;
+}
+
+/* The card itself stays still and only .card-turn moves, as on the ID card. */
+.card {
+  position: relative;
+  grid-column: span 2;
+  perspective: 2400px;
+  cursor: pointer;
+}
+.card:last-child { grid-column: 2 / span 2; }
+
+.card-button {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.card-button:focus-visible { outline: 4px solid var(--navy); outline-offset: 5px; }
+
+.card-turn {
+  display: grid;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .8s cubic-bezier(.3, .1, .2, 1);
+}
+.card.is-flipped .card-turn { transform: rotateY(180deg); }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:hover .card-turn { transform: rotateY(6deg); }
+  .card.is-flipped:hover .card-turn { transform: rotateY(186deg); }
+}
+
+.card-face {
+  grid-area: 1 / 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  background: #fdfbf6;
+  box-shadow: 3px 6px 12px rgb(0 0 0 / .22);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.card-back {
+  justify-content: center;
+  padding: 26px 32px;
+  transform: rotateY(180deg);
+}
+
+.card h3 {
+  margin: 0;
+  color: var(--navy);
+  font: 400 24px / 1.2 var(--font-title);
+  text-transform: uppercase;
+}
+
+/* Pictures are shown whole, never cropped or stretched. */
+.card-pic {
+  position: relative;
+  flex: 1 1 auto;
+  aspect-ratio: 3 / 2;
+}
+.card-pic > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.card-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  min-height: 58px;
+  margin-top: 14px;
+}
+
+.card dl { margin: 14px 0 0; color: #333; font-size: 17px; line-height: 1.5; }
+.card dt {
+  margin-top: 12px;
+  color: var(--navy);
+  font: 400 18px / 1.3 var(--font-title);
+  text-transform: uppercase;
+}
+.card dd { margin: 0; }
 
 .no-picture {
   display: grid;
   place-items: center;
-  aspect-ratio: 16 / 9;
   border: 2px dashed var(--navy);
   color: var(--navy);
   text-align: center;
 }
 
-/* These hold two columns at most. */
-#about .folder-inner,
-#projects .folder-inner,
-#experience .folder-inner { grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); }
-
 /* SkillScope: a pile of three pictures to flip through. */
-.skillscope {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  gap: 28px;
-  align-items: center;
-}
-
-.flipper-pile {
-  display: grid;
-  margin: 12px;
-  cursor: pointer;
-}
-
 .shot {
-  grid-area: 1 / 1;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 5 / 4;
-  padding: 14px;
+  padding: 10px;
   background: #fff;
-  object-fit: contain;
-  box-shadow: 2px 5px 12px rgb(0 0 0 / .25);
+  box-shadow: 1px 3px 8px rgb(0 0 0 / .25);
   transition: transform .5s cubic-bezier(.3, .1, .2, 1), opacity .4s ease;
 }
 .shot:nth-child(1) { z-index: 3; }
 .shot:nth-child(2) { z-index: 2; }
 .shot:nth-child(3) { z-index: 1; }
-.shot.is-next { transform: rotate(1.6deg); }
-.shot.is-next + .is-next { transform: rotate(-1.4deg); }
-.shot.is-past { transform: translateX(-28%) rotate(-9deg); opacity: 0; pointer-events: none; }
+.shot.is-next { transform: rotate(1.2deg); }
+.shot.is-next + .is-next { transform: rotate(-1deg); }
+.shot.is-past { transform: translateX(-28%) rotate(-9deg); opacity: 0; }
 
 .flipper-controls {
+  flex: none;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 16px;
-  margin-top: 18px;
-}
-.flipper-status {
-  margin: 0;
-  min-width: 0;
-  flex: 0 1 400px;
+  gap: 10px;
   color: var(--navy);
-  text-align: center;
-  line-height: 1.4;
 }
+.flipper-status { margin: 0; white-space: nowrap; }
 .flipper-controls button {
-  flex: none;
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   border: 0;
   border-radius: 50%;
   background: var(--navy);
   color: #fff;
-  font: 400 22px / 1 var(--font-label);
+  font: 400 20px / 1 var(--font-label);
   cursor: pointer;
 }
 .flipper-controls button:hover { background: var(--yellow); color: var(--navy); }
 .flipper-controls button:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .card,
+  .card:last-child { grid-column: 1 / -1; }
+}
+
 @media (max-width: 760px) {
-  .skillscope { grid-template-columns: minmax(0, 1fr); }
-  .flipper-pile { margin: 6px; }
-  .shot { padding: 8px; }
   .paper { padding: 20px; }
   .folder-peek img { width: calc(var(--w) * .72); }
+  .flip-hint { padding: 20px 18px 14px 16px; font-size: 32px; white-space: nowrap; }
+  .card-back { padding: 20px; }
+  .card h3 { font-size: 21px; }
+  .card dl { font-size: 16px; }
+  .card-caption { flex-wrap: wrap; }
 }
 
 /* ---------- Contact ---------- */
@@ -648,5 +772,6 @@ body {
   .folder-peek,
   .folder-peek img,
   .folder-content,
+  .card-turn,
   .shot { transition: none; }
 }

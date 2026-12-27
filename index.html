@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/decor/star-stack.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Luckiest+Guy&family=Shrikhand&family=Space+Mono&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Luckiest+Guy&family=Reenie+Beanie&family=Shrikhand&family=Space+Mono&display=swap">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
@@ -157,42 +157,116 @@
             </div>
             <div class="folder-content" id="projects-content"><div class="folder-inner">
               <!--
-                Project pictures live in assets/projects. If a file is missing, script.js
-                shows a "Picture coming soon" placeholder in its place.
+                Project cards: picture on the front, text from content.md on the back.
+                Pictures live in assets/projects. If a file is missing, script.js shows a
+                "Picture coming soon" placeholder in its place.
               -->
-              <figure class="photo">
-                <img src="assets/projects/footstep.jpeg" width="1335" height="765" alt="Circuit diagram: an Arduino Uno wired to a breadboard, pressure sensor, buzzer, LED and motion sensor" loading="lazy">
-                <figcaption><h3>Footstep Activation System</h3><p>Railway safety</p></figcaption>
-              </figure>
-              <figure class="photo">
-                <img src="assets/projects/roomease.jpeg" width="1065" height="726" alt="Circuit diagram: an Arduino wired to a sensor, relay, fan and LCD screen" loading="lazy">
-                <figcaption><h3>RoomEase</h3><p>Humidity-based room comfort system</p></figcaption>
-              </figure>
-              <figure class="photo">
-                <img src="assets/projects/aetherx.jpeg" width="1364" height="681" alt="AETHERX route planner showing a driving route on a map, with its time, distance and estimated emissions" loading="lazy">
-                <figcaption><h3>AETHERX</h3><p>Venture in progress</p></figcaption>
-              </figure>
-              <figure class="photo">
-                <img src="assets/projects/gas-leak.jpeg" width="1148" height="602" alt="Circuit diagram: an Arduino wired to a gas sensor, relay, LED, batteries and fan" loading="lazy">
-                <figcaption><h3>Smart Gas Leak Detection System</h3><p>Arduino</p></figcaption>
-              </figure>
-              <div class="skillscope">
-                <div class="flipper" role="group" aria-label="SkillScope pictures">
-                  <div class="flipper-pile">
-                    <img class="shot" src="assets/projects/skillscope-1.jpeg" width="784" height="484" alt="Bar chart of the 15 most demanded tech skills. Python, AWS and Java lead." data-caption="Most demanded tech skills">
-                    <img class="shot" src="assets/projects/skillscope-2.jpeg" width="843" height="684" alt="Heatmap of how often the top 12 skills appear together. React with JavaScript is the most common pair." data-caption="Skills that appear together">
-                    <img class="shot" src="assets/projects/skillscope-3.jpeg" width="784" height="584" alt="Bar chart of estimated salary change by skill. AWS and machine learning are highest." data-caption="Estimated salary premium by skill">
+              <p class="flip-hint">Tap a card to flip it</p>
+              <div class="cards">
+                <article class="card">
+                  <button class="card-button" type="button" aria-expanded="false" aria-label="RoomEase: Smart Humidity-Based Room Comfort System. Flip card for details"></button>
+                  <div class="card-turn">
+                  <div class="card-face card-front">
+                    <div class="card-pic"><img src="assets/projects/roomease.jpeg" width="1065" height="726" alt="Circuit diagram: an Arduino wired to a sensor, relay, fan and LCD screen" loading="lazy"></div>
+                    <div class="card-caption">
+                      <h3>RoomEase: Smart Humidity-Based Room Comfort System</h3>
+                    </div>
                   </div>
-                  <div class="flipper-controls">
-                    <button type="button" class="flip-prev" aria-label="Previous picture">&larr;</button>
-                    <p class="flipper-status" aria-live="polite"></p>
-                    <button type="button" class="flip-next" aria-label="Next picture">&rarr;</button>
+                  <div class="card-face card-back" inert>
+                    <h3>RoomEase: Smart Humidity-Based Room Comfort System</h3>
+                    <dl>
+                      <dt>What</dt><dd>Controls ventilation using humidity and human presence, for comfort and to save electricity.</dd>
+                      <dt>How</dt><dd>A DHT11 sensor reads humidity and a PIR sensor detects people. When humidity is high and someone is there, the Arduino switches on the fan.</dd>
+                      <dt>Tools</dt><dd>Arduino Uno, DHT11, PIR sensor, relay</dd>
+                    </dl>
                   </div>
-                </div>
-                <div class="paper">
-                  <h3>SkillScope</h3>
-                  <p>Tech skill and salary demand analyser</p>
-                </div>
+                  </div>
+                </article>
+                <article class="card">
+                  <button class="card-button" type="button" aria-expanded="false" aria-label="Step Activation System for Railway Platform Safety. Flip card for details"></button>
+                  <div class="card-turn">
+                  <div class="card-face card-front">
+                    <div class="card-pic"><img src="assets/projects/footstep.jpeg" width="1335" height="765" alt="Circuit diagram: an Arduino Uno wired to a breadboard, pressure sensor, buzzer, LED and motion sensor" loading="lazy"></div>
+                    <div class="card-caption">
+                      <h3>Step Activation System for Railway Platform Safety</h3>
+                    </div>
+                  </div>
+                  <div class="card-face card-back" inert>
+                    <h3>Step Activation System for Railway Platform Safety</h3>
+                    <dl>
+                      <dt>What</dt><dd>Helps prevent platform accidents by detecting passengers who cross the yellow line.</dd>
+                      <dt>How</dt><dd>A pressure sensor detects the step. The Arduino sounds a buzzer and sends a wireless alert to the control room.</dd>
+                      <dt>Tools</dt><dd>Arduino, FSR pressure sensor, buzzer, HC-12 RF module</dd>
+                    </dl>
+                  </div>
+                  </div>
+                </article>
+                <article class="card flipper">
+                  <button class="card-button" type="button" aria-expanded="false" aria-label="SkillScope: Tech Skill Demand and Salary Analysis. Flip card for details"></button>
+                  <div class="card-turn">
+                  <div class="card-face card-front">
+                    <div class="card-pic flipper-pile">
+                      <img class="shot" src="assets/projects/skillscope-1.jpeg" width="784" height="484" alt="Bar chart of the 15 most demanded tech skills. Python, AWS and Java lead." data-caption="Most demanded tech skills">
+                      <img class="shot" src="assets/projects/skillscope-2.jpeg" width="843" height="684" alt="Heatmap of how often the top 12 skills appear together. React with JavaScript is the most common pair." data-caption="Skills that appear together">
+                      <img class="shot" src="assets/projects/skillscope-3.jpeg" width="784" height="584" alt="Bar chart of estimated salary change by skill. AWS and machine learning are highest." data-caption="Estimated salary premium by skill">
+                    </div>
+                    <div class="card-caption">
+                      <h3>SkillScope: Tech Skill Demand and Salary Analysis</h3>
+                      <div class="flipper-controls" role="group" aria-label="SkillScope pictures">
+                        <button type="button" class="flip-prev" aria-label="Previous picture">&larr;</button>
+                        <p class="flipper-status" aria-live="polite"></p>
+                        <button type="button" class="flip-next" aria-label="Next picture">&rarr;</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card-face card-back" inert>
+                    <h3>SkillScope: Tech Skill Demand and Salary Analysis</h3>
+                    <dl>
+                      <dt>What</dt><dd>Shows students which tech skills are in demand and how they affect advertised salaries.</dd>
+                      <dt>How</dt><dd>Collects job postings through the Adzuna API, extracts skills with pattern matching, then analyses demand, combinations and salary impact.</dd>
+                      <dt>Tools</dt><dd>Python (Colab), Adzuna API, Pandas, NumPy, Scikit-learn</dd>
+                    </dl>
+                  </div>
+                  </div>
+                </article>
+                <article class="card">
+                  <button class="card-button" type="button" aria-expanded="false" aria-label="LPG Gas Leak Detection System. Flip card for details"></button>
+                  <div class="card-turn">
+                  <div class="card-face card-front">
+                    <div class="card-pic"><img src="assets/projects/gas-leak.jpeg" width="1148" height="602" alt="Circuit diagram: an Arduino wired to a gas sensor, relay, LED, batteries and fan" loading="lazy"></div>
+                    <div class="card-caption">
+                      <h3>LPG Gas Leak Detection System</h3>
+                    </div>
+                  </div>
+                  <div class="card-face card-back" inert>
+                    <h3>LPG Gas Leak Detection System</h3>
+                    <dl>
+                      <dt>What</dt><dd>Detects LPG leaks and responds automatically to reduce the risk of accidents.</dd>
+                      <dt>How</dt><dd>When an MQ-2 sensor reading crosses the limit, the Arduino sounds a buzzer, starts an exhaust fan and closes the regulator with a servo.</dd>
+                      <dt>Tools</dt><dd>Arduino Uno, MQ-2, SG90 servo, relay</dd>
+                    </dl>
+                  </div>
+                  </div>
+                </article>
+                <article class="card">
+                  <button class="card-button" type="button" aria-expanded="false" aria-label="AetherX: Sustainable Navigation Platform. Flip card for details"></button>
+                  <div class="card-turn">
+                  <div class="card-face card-front">
+                    <div class="card-pic"><img src="assets/projects/aetherx.jpeg" width="1364" height="681" alt="Route planner showing a driving route on a map, with its time, distance and estimated emissions" loading="lazy"></div>
+                    <div class="card-caption">
+                      <h3>AetherX: Sustainable Navigation Platform</h3>
+                    </div>
+                  </div>
+                  <div class="card-face card-back" inert>
+                    <h3>AetherX: Sustainable Navigation Platform</h3>
+                    <dl>
+                      <dt>What</dt><dd>Helps drivers pick greener routes by comparing time, distance, fuel, cost and emissions.</dd>
+                      <dt>How</dt><dd>Uses OpenStreetMap and OSRM to compare routes and highlight the fastest and lowest-emission ones, with voice help, trip logs and fleet monitoring.</dd>
+                      <dt>Tools</dt><dd>OpenStreetMap, OSRM, voice read-aloud, web route planner</dd>
+                    </dl>
+                  </div>
+                  </div>
+                </article>
               </div>
             </div></div>
           </div>
