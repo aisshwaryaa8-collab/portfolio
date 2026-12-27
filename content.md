@@ -46,10 +46,14 @@ Tools: OpenStreetMap, OSRM, voice read-aloud, web route planner
 - Web Development Intern, Prodigy InfoTech, remote, Jun-Jul 2026: Aloft weather app (Open-Meteo API), Tic-Tac-Toe, Stopwatch.
 
 ## Skills
-C, Python, Java (introductory), teamwork, leadership, communication, MS Word, PowerPoint
+- Languages: Python, Java, C, JavaScript, HTML, CSS, MATLAB
+- Web: Web Development, Responsive Web Design
+- Data and AI: Artificial Intelligence, Exploratory Data Analysis, Data Analysis, Statistical Data Analysis, Prompt Tuning
+- Tools: Git, GitHub, Visual Studio Code, MS Word, PowerPoint
+- Professional: Open-Source Development, Project Management, Communication, Teamwork, Leadership
 
 ## Certifications
 IBM Getting Started with AI (SkillsBuild); Python for Beginners (Scaler Topics); Python Basic (HackerRank); Programming in Java, 81% (Silver + Elite); AI in the Workplace Job Simulation, Forage
 
 ## Participation
-GSSOC open-source contributions; HackgenIX (Sathyabama); HACKINTYM'26; India AI Impact Buildathon (HCL GUVI); conducted a school quiz at Prakruti
+Open Source Contributor, GirlScript Summer of Code; HackgenIX (Sathyabama); HACKINTYM'26; India AI Impact Buildathon (HCL GUVI); conducted a school quiz at Prakruti
