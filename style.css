@@ -29,6 +29,17 @@
   :root { --u: min(100vw / 1600, 100svh / 1200); }
 }
 
+/* Phones held upright get their own first screen: the box fills the width and
+   the ID card hangs below it (see "First screen on phones"). */
+@media (max-width: 640px) and (orientation: portrait) {
+  :root { --u: calc(100vw / 1060); }
+}
+
+/* Phones held sideways: fill the width and scroll, instead of shrinking. */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root { --u: calc(100vw / 1600); }
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 
 body {
@@ -106,7 +117,10 @@ body {
   transition: background-color .25s ease;
 }
 
-.object:hover .item,
+@media (hover: hover) {
+  .object:hover .item { translate: 4% 0; scale: 1.08; }
+  .object:hover .label { background: var(--yellow); }
+}
 .object:focus-visible .item {
   /* Grows upwards from its bottom edge, so it always covers its resting
      shape and never slips out from under the pointer. Scaling also enlarges
@@ -120,7 +134,7 @@ body {
   filter: drop-shadow(calc(2 * var(--u)) calc(4 * var(--u)) calc(4 * var(--u)) rgb(0 0 0 / .45));
 }
 
-.object:hover .label,
+.object:active .label,
 .object:focus-visible .label { background: var(--yellow); }
 
 .object:focus-visible { outline: none; }
@@ -270,8 +284,47 @@ body {
   font: 400 calc(40 * var(--u)) / 1.2 var(--font-title);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .id-flip { transition: none; }
+/* ---------- First screen on phones ---------- */
+
+/* Same stage and same units, but 1060 wide (x 60 to 1120) and 2450 tall.
+   --mx / --my / --mw are an item's place on phones, where it differs. */
+@media (max-width: 640px) and (orientation: portrait) {
+  .hero { height: calc(2450 * var(--u) + var(--tab-h)); }
+
+  .stage {
+    isolation: isolate;
+    width: calc(1120 * var(--u));
+    height: calc(2450 * var(--u));
+    margin-left: calc(-60 * var(--u));
+  }
+
+  .item {
+    left: calc(var(--mx, var(--x)) * var(--u));
+    top: calc(var(--my, var(--y)) * var(--u));
+    width: calc(var(--mw, var(--w)) * var(--u));
+  }
+
+  .label {
+    font-size: calc(44 * var(--u));
+    line-height: calc(42 * var(--u));
+  }
+
+  /* The card has its own, larger unit so its text can be read. Behind the box,
+     so the strap comes out from under it. */
+  .id-card {
+    --u: calc(100vw / 780);
+    z-index: -1;
+    left: calc(440 * 100vw / 1060);
+    top: calc(930 * 100vw / 1060);
+  }
+  .id-card .item {
+    left: calc(var(--x) * var(--u));
+    top: calc(var(--y) * var(--u));
+    width: calc(var(--w) * var(--u));
+  }
+  .id-role { font-size: calc(28 * var(--u)); }
+  .id-fact { inset-inline: calc(34 * var(--u)); }
+  .id-fact p { font-size: calc(30 * var(--u)); }
 }
 
 /* ---------- Stacked folders ---------- */
@@ -876,11 +929,14 @@ main { position: relative; }
   html { scroll-behavior: smooth; }
 }
 
+/* Reduced motion: cards still turn over, folders still open and stickers can
+   still be moved, but each change happens at once and nothing grows or rises. */
 @media (prefers-reduced-motion: reduce) {
-  .folder-sheet,
-  .folder-peek,
-  .folder-peek img,
-  .folder-content,
-  .card-turn,
-  .shot { transition: none; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .folder:not(.is-open) .folder-sheet { transform: none !important; }
+  .folder:not(.is-open) .folder-peek img { translate: none !important; }
+  .object .item { translate: none !important; scale: none !important; }
 }

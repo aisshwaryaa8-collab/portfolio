@@ -18,23 +18,24 @@
     <!--
       First screen. Everything sits on a 1600 x 1200 stage, the size of preview.jpg.
       --x / --y = centre of the item, --w = width, --r = rotation.
+      --mx / --my / --mw = the same on phones, only where it differs.
     -->
     <section class="hero" aria-label="Introduction">
       <div class="stage">
         <h1 class="name">Aisshwarya</h1>
-        <img class="item" src="assets/box/box.png" alt="" style="--x:590; --y:720.5; --w:1000">
+        <img class="item" src="assets/box/box.webp" alt="" style="--x:590; --y:720.5; --w:1000">
 
         <!-- Loose decoration around the box -->
-        <img class="item" src="assets/decor/star-red.png" alt="" style="--x:190; --y:75; --w:150">
+        <img class="item" src="assets/decor/star-red.webp" alt="" style="--x:190; --y:75; --w:150">
         <img class="item" src="assets/decor/clips/clip-07.png" alt="" style="--x:950; --y:60.5; --w:80">
-        <img class="item" src="assets/decor/sparkles.png" alt="" style="--x:1100; --y:120; --w:75; --r:15deg">
-        <img class="item" src="assets/decor/star-red.png" alt="" style="--x:995; --y:214; --w:110; --r:-20deg">
+        <img class="item" src="assets/decor/sparkles.webp" alt="" style="--x:1100; --y:120; --w:75; --r:15deg; --mx:1062; --my:115">
+        <img class="item" src="assets/decor/star-red.webp" alt="" style="--x:995; --y:214; --w:110; --r:-20deg">
         <img class="item" src="assets/decor/tape-red.png" alt="" style="--x:230; --y:250; --w:170; --r:-35deg">
-        <img class="item" src="assets/decor/star-stack.png" alt="" style="--x:85; --y:330; --w:115; --r:-10deg">
-        <img class="item" src="assets/decor/star-stack.png" alt="" style="--x:85; --y:1130; --w:120; --r:14deg">
-        <img class="item" src="assets/stickers/sticker-14.png" alt="" style="--x:1085; --y:305; --w:170; --r:9deg">
-        <img class="item" src="assets/decor/binder-clip.png" alt="" style="--x:1500; --y:160; --w:140; --r:-12deg">
-        <img class="item" src="assets/decor/clips/clip-19.png" alt="" style="--x:1545; --y:380; --w:80; --r:-15deg">
+        <img class="item" src="assets/decor/star-stack.png" alt="" style="--x:85; --y:330; --w:115; --r:-10deg; --mx:135; --my:335">
+        <img class="item" src="assets/decor/star-stack.png" alt="" style="--x:85; --y:1130; --w:120; --r:14deg; --mx:135; --my:1150">
+        <img class="item" src="assets/stickers/sticker-14.webp" alt="" style="--x:1085; --y:305; --w:170; --r:9deg; --mx:1015; --my:325; --mw:175">
+        <img class="item" src="assets/decor/binder-clip.webp" alt="" style="--x:1500; --y:160; --w:140; --r:-12deg; --mx:195; --my:1325; --mw:150">
+        <img class="item" src="assets/decor/clips/clip-19.png" alt="" style="--x:1545; --y:380; --w:80; --r:-15deg; --mx:1050; --my:1330; --mw:90">
         <img class="item" src="assets/decor/clips/clip-18.png" alt="" style="--x:1012; --y:1150; --w:75; --r:5deg">
 
         <!-- Small things inside the box -->
@@ -42,25 +43,25 @@
         <img class="item" src="assets/decor/clips/clip-19.png" alt="" style="--x:835; --y:500; --w:62; --r:12deg">
         <img class="item" src="assets/decor/clips/clip-09.png" alt="" style="--x:545; --y:645; --w:48">
         <img class="item" src="assets/decor/clips/clip-18.png" alt="" style="--x:345; --y:715; --w:52; --r:-18deg">
-        <img class="item" src="assets/decor/star-red.png" alt="" style="--x:570; --y:720; --w:70; --r:-15deg">
+        <img class="item" src="assets/decor/star-red.webp" alt="" style="--x:570; --y:720; --w:70; --r:-15deg">
         <img class="item" src="assets/decor/clips/clip-02.png" alt="" style="--x:650; --y:725; --w:62; --r:-30deg">
 
         <!-- Clickable objects. --lx / --ly = centre of the label. -->
         <nav aria-label="Sections">
           <a class="object" href="#about" style="--lx:420; --ly:665">
-            <img class="item" src="assets/objects/obj-about.png" alt="" style="--x:420; --y:570; --w:230; --r:-8deg">
+            <img class="item" src="assets/objects/obj-about.webp" alt="" style="--x:420; --y:570; --w:230; --r:-8deg">
             <span class="label">About</span>
           </a>
           <a class="object" href="#projects" style="--lx:710; --ly:665">
-            <img class="item" src="assets/objects/obj-projects.png" alt="" style="--x:710; --y:565; --w:280; --r:12deg">
+            <img class="item" src="assets/objects/obj-projects.webp" alt="" style="--x:710; --y:565; --w:280; --r:12deg">
             <span class="label">Projects</span>
           </a>
           <a class="object" href="#skills" style="--lx:420; --ly:965">
-            <img class="item" src="assets/objects/obj-skills.png" alt="" style="--x:420; --y:850; --w:170; --r:-8deg">
+            <img class="item" src="assets/objects/obj-skills.webp" alt="" style="--x:420; --y:850; --w:170; --r:-8deg">
             <span class="label">Skills</span>
           </a>
           <a class="object" href="#experience" style="--lx:625; --ly:945">
-            <img class="item" src="assets/objects/obj-experience.png" alt="" style="--x:623; --y:844; --w:195; --r:6deg">
+            <img class="item" src="assets/objects/obj-experience.webp" alt="" style="--x:623; --y:844; --w:195; --r:6deg">
             <span class="label">Experience</span>
           </a>
           <a class="object" href="#certifications" style="--lx:810; --ly:830">
@@ -68,7 +69,7 @@
             <span class="label">Certificates</span>
           </a>
           <a class="object" href="#contact" style="--lx:810; --ly:1030">
-            <img class="item" src="assets/stickers/sticker-11.png" alt="" style="--x:820; --y:945; --w:130; --r:10deg">
+            <img class="item" src="assets/stickers/sticker-11.webp" alt="" style="--x:820; --y:945; --w:130; --r:10deg">
             <span class="label">Contact</span>
           </a>
         </nav>
@@ -78,38 +79,38 @@
           picture is used in layers and style.css shows the right part of each.
         -->
         <div class="id-card">
-          <img class="id-holder id-strap" src="assets/id-card/id-holder.png" alt="">
+          <img class="id-holder id-strap" src="assets/id-card/id-holder.webp" alt="">
           <button class="id-button" type="button" aria-expanded="false" aria-controls="id-back" aria-label="Flip ID card to see a fun fact"></button>
           <div class="id-flip">
             <div class="id-face id-front">
-              <img class="id-holder" src="assets/id-card/id-holder.png" alt="">
+              <img class="id-holder" src="assets/id-card/id-holder.webp" alt="">
               <!--
                 YOUR PHOTO: put the file in assets/id-card/, then replace the img below with
                 <img class="id-photo is-photo" src="assets/id-card/YOUR-FILE.jpg" alt="Aisshwarya A">
                 "is-photo" crops any photo to a neat rounded portrait.
               -->
-              <img class="id-photo" src="assets/id-card/photo-placeholder.png" alt="">
+              <img class="id-photo" src="assets/id-card/photo-placeholder.webp" alt="">
               <p class="id-name">Aisshwarya A</p>
               <p class="id-role">CSE student</p>
-              <img class="item" src="assets/stickers/sticker-09.png" alt="" style="--x:280; --y:1040; --w:190; --r:-7deg">
+              <img class="item" src="assets/stickers/sticker-09.webp" alt="" style="--x:280; --y:1040; --w:190; --r:-7deg">
             </div>
             <div class="id-face id-back" id="id-back" aria-hidden="true">
-              <img class="id-holder" src="assets/id-card/id-holder.png" alt="">
+              <img class="id-holder" src="assets/id-card/id-holder.webp" alt="">
               <div class="id-fact">
                 <h2>Fun fact</h2>
                 <p>I built at a 30-hour hackathon, <strong>HACKINTYM'26</strong>.</p>
               </div>
             </div>
           </div>
-          <img class="id-holder id-hook" src="assets/id-card/id-holder.png" alt="">
+          <img class="id-holder id-hook" src="assets/id-card/id-holder.webp" alt="">
         </div>
 
         <!-- Decoration that overlaps the ID card -->
-        <img class="item" src="assets/decor/star-red.png" alt="" style="--x:1070; --y:465; --w:70">
-        <img class="item" src="assets/decor/sparkles.png" alt="" style="--x:1545; --y:700; --w:60; --r:-12deg">
-        <img class="item" src="assets/decor/star-red.png" alt="" style="--x:1535; --y:930; --w:100; --r:-8deg">
-        <img class="item" src="assets/stickers/sticker-13.png" alt="" style="--x:1130; --y:1070; --w:150; --r:10deg">
-        <img class="item" src="assets/tickets/ticket-09.png" alt="" style="--x:1500; --y:1140; --w:200; --r:-8deg">
+        <img class="item" src="assets/decor/star-red.webp" alt="" style="--x:1070; --y:465; --w:70; --mx:1055">
+        <img class="item" src="assets/decor/sparkles.webp" alt="" style="--x:1545; --y:700; --w:60; --r:-12deg; --mx:1080; --my:1690; --mw:62">
+        <img class="item" src="assets/decor/star-red.webp" alt="" style="--x:1535; --y:930; --w:100; --r:-8deg; --mx:1040; --my:2110; --mw:120">
+        <img class="item" src="assets/stickers/sticker-13.webp" alt="" style="--x:1130; --y:1070; --w:150; --r:10deg; --mx:430; --my:2230; --mw:170">
+        <img class="item" src="assets/tickets/ticket-09.webp" alt="" style="--x:1500; --y:1140; --w:200; --r:-8deg; --mx:235; --my:2080; --mw:230">
       </div>
     </section>
 
@@ -121,8 +122,8 @@
           <h2><button class="folder-tab" type="button" aria-expanded="false" aria-controls="about-content">About</button></h2>
           <div class="folder-front">
             <div class="folder-peek" aria-hidden="true">
-            <img src="assets/objects/obj-about.png" alt="" style="--x:8%; --y:-22px; --w:210px; --r:-5deg">
-            <img src="assets/tickets/ticket-11.png" alt="" style="--x:34%; --y:30px; --w:170px; --r:6deg">
+            <img src="assets/objects/obj-about.webp" alt="" style="--x:8%; --y:-22px; --w:210px; --r:-5deg">
+            <img src="assets/tickets/ticket-11.webp" alt="" style="--x:34%; --y:30px; --w:170px; --r:6deg">
             </div>
             <div class="folder-content" id="about-content"><div class="folder-inner">
               <div class="paper">
@@ -153,8 +154,8 @@
           <h2><button class="folder-tab" type="button" aria-expanded="false" aria-controls="projects-content">Projects</button></h2>
           <div class="folder-front">
             <div class="folder-peek" aria-hidden="true">
-            <img class="mini" src="assets/projects/aetherx.jpeg" alt="" style="--x:52%; --y:-6px; --w:230px; --r:-6deg">
-            <img class="mini" src="assets/projects/footstep.jpeg" alt="" style="--x:74%; --y:2px; --w:200px; --r:5deg">
+            <img class="mini" src="assets/projects/aetherx.webp" alt="" style="--x:52%; --y:-6px; --w:230px; --r:-6deg">
+            <img class="mini" src="assets/projects/footstep.webp" alt="" style="--x:74%; --y:2px; --w:200px; --r:5deg">
             </div>
             <div class="folder-content" id="projects-content"><div class="folder-inner">
               <!--
@@ -168,7 +169,7 @@
                   <button class="card-button" type="button" aria-expanded="false" aria-label="RoomEase: Smart Humidity-Based Room Comfort System. Flip card for details"></button>
                   <div class="card-turn">
                   <div class="card-face card-front">
-                    <div class="card-pic"><img src="assets/projects/roomease.jpeg" width="1065" height="726" alt="Circuit diagram: an Arduino wired to a sensor, relay, fan and LCD screen" loading="lazy"></div>
+                    <div class="card-pic"><img src="assets/projects/roomease.webp" width="1065" height="726" alt="Circuit diagram: an Arduino wired to a sensor, relay, fan and LCD screen" loading="lazy"></div>
                     <div class="card-caption">
                       <h3>RoomEase: Smart Humidity-Based Room Comfort System</h3>
                     </div>
@@ -187,7 +188,7 @@
                   <button class="card-button" type="button" aria-expanded="false" aria-label="Step Activation System for Railway Platform Safety. Flip card for details"></button>
                   <div class="card-turn">
                   <div class="card-face card-front">
-                    <div class="card-pic"><img src="assets/projects/footstep.jpeg" width="1335" height="765" alt="Circuit diagram: an Arduino Uno wired to a breadboard, pressure sensor, buzzer, LED and motion sensor" loading="lazy"></div>
+                    <div class="card-pic"><img src="assets/projects/footstep.webp" width="1335" height="765" alt="Circuit diagram: an Arduino Uno wired to a breadboard, pressure sensor, buzzer, LED and motion sensor" loading="lazy"></div>
                     <div class="card-caption">
                       <h3>Step Activation System for Railway Platform Safety</h3>
                     </div>
@@ -207,9 +208,9 @@
                   <div class="card-turn">
                   <div class="card-face card-front">
                     <div class="card-pic flipper-pile">
-                      <img class="shot" src="assets/projects/skillscope-1.jpeg" width="784" height="484" alt="Bar chart of the 15 most demanded tech skills. Python, AWS and Java lead." data-caption="Most demanded tech skills">
-                      <img class="shot" src="assets/projects/skillscope-2.jpeg" width="843" height="684" alt="Heatmap of how often the top 12 skills appear together. React with JavaScript is the most common pair." data-caption="Skills that appear together">
-                      <img class="shot" src="assets/projects/skillscope-3.jpeg" width="784" height="584" alt="Bar chart of estimated salary change by skill. AWS and machine learning are highest." data-caption="Estimated salary premium by skill">
+                      <img class="shot" src="assets/projects/skillscope-1.webp" width="784" height="484" alt="Bar chart of the 15 most demanded tech skills. Python, AWS and Java lead." data-caption="Most demanded tech skills">
+                      <img class="shot" src="assets/projects/skillscope-2.webp" width="843" height="684" alt="Heatmap of how often the top 12 skills appear together. React with JavaScript is the most common pair." data-caption="Skills that appear together">
+                      <img class="shot" src="assets/projects/skillscope-3.webp" width="784" height="584" alt="Bar chart of estimated salary change by skill. AWS and machine learning are highest." data-caption="Estimated salary premium by skill">
                     </div>
                     <div class="card-caption">
                       <h3>SkillScope: Tech Skill Demand and Salary Analysis</h3>
@@ -234,7 +235,7 @@
                   <button class="card-button" type="button" aria-expanded="false" aria-label="LPG Gas Leak Detection System. Flip card for details"></button>
                   <div class="card-turn">
                   <div class="card-face card-front">
-                    <div class="card-pic"><img src="assets/projects/gas-leak.jpeg" width="1148" height="602" alt="Circuit diagram: an Arduino wired to a gas sensor, relay, LED, batteries and fan" loading="lazy"></div>
+                    <div class="card-pic"><img src="assets/projects/gas-leak.webp" width="1148" height="602" alt="Circuit diagram: an Arduino wired to a gas sensor, relay, LED, batteries and fan" loading="lazy"></div>
                     <div class="card-caption">
                       <h3>LPG Gas Leak Detection System</h3>
                     </div>
@@ -253,7 +254,7 @@
                   <button class="card-button" type="button" aria-expanded="false" aria-label="AetherX: Sustainable Navigation Platform. Flip card for details"></button>
                   <div class="card-turn">
                   <div class="card-face card-front">
-                    <div class="card-pic"><img src="assets/projects/aetherx.jpeg" width="1364" height="681" alt="Route planner showing a driving route on a map, with its time, distance and estimated emissions" loading="lazy"></div>
+                    <div class="card-pic"><img src="assets/projects/aetherx.webp" width="1364" height="681" alt="Route planner showing a driving route on a map, with its time, distance and estimated emissions" loading="lazy"></div>
                     <div class="card-caption">
                       <h3>AetherX: Sustainable Navigation Platform</h3>
                     </div>
@@ -280,7 +281,7 @@
           <h2><button class="folder-tab" type="button" aria-expanded="false" aria-controls="skills-content">Skills</button></h2>
           <div class="folder-front">
             <div class="folder-peek" aria-hidden="true">
-            <img src="assets/objects/obj-skills.png" alt="" style="--x:9%; --y:-44px; --w:110px; --r:-6deg">
+            <img src="assets/objects/obj-skills.webp" alt="" style="--x:9%; --y:-44px; --w:110px; --r:-6deg">
             <img src="assets/tickets/ticket-12.png" alt="" style="--x:30%; --y:34px; --w:170px; --r:5deg">
             </div>
             <div class="folder-content" id="skills-content"><div class="folder-inner">
@@ -315,8 +316,8 @@
           <h2><button class="folder-tab" type="button" aria-expanded="false" aria-controls="experience-content">Experience</button></h2>
           <div class="folder-front">
             <div class="folder-peek" aria-hidden="true">
-            <img src="assets/objects/obj-experience.png" alt="" style="--x:58%; --y:-34px; --w:150px; --r:-7deg">
-            <img src="assets/tickets/ticket-01.png" alt="" style="--x:76%; --y:10px; --w:200px; --r:5deg">
+            <img src="assets/objects/obj-experience.webp" alt="" style="--x:58%; --y:-34px; --w:150px; --r:-7deg">
+            <img src="assets/tickets/ticket-01.webp" alt="" style="--x:76%; --y:10px; --w:200px; --r:5deg">
             </div>
             <div class="folder-content" id="experience-content"><div class="folder-inner">
               <div class="paper">
@@ -355,9 +356,9 @@
           <h2><button class="folder-tab" type="button" aria-expanded="false" aria-controls="certifications-content">Certifications</button></h2>
           <div class="folder-front">
             <div class="folder-peek" aria-hidden="true">
-            <img src="assets/tickets/cert-1.png" alt="" style="--x:7%; --y:-38px; --w:155px; --r:-6deg">
+            <img src="assets/tickets/cert-1.webp" alt="" style="--x:7%; --y:-38px; --w:155px; --r:-6deg">
             <!-- cert-2 has a wide empty border; the translate skips over it. -->
-            <img src="assets/tickets/cert-2.png" alt="" style="--x:32%; --y:-4px; --w:215px; transform:translate(-31%, -21%) rotate(5deg)">
+            <img src="assets/tickets/cert-2.webp" alt="" style="--x:32%; --y:-4px; --w:215px; transform:translate(-31%, -21%) rotate(5deg)">
             </div>
             <div class="folder-content" id="certifications-content"><div class="folder-inner">
               <div class="paper"><h3>Getting Started with AI</h3><p>IBM SkillsBuild</p></div>
@@ -402,31 +403,31 @@
         <span class="sticker-hit"></span>
       </button>
       <button class="sticker" type="button" data-sticker="new-sticker2" data-home="hero" style="--w:160; --phone-w:84; --r:-6deg" aria-label="Keyboard sticker. Drag it, or use the arrow keys, to stick it somewhere else.">
-        <span class="sticker-lift"><img src="assets/stickers-set/new-sticker2.png" width="801" height="561" alt=""></span>
+        <span class="sticker-lift"><img src="assets/stickers-set/new-sticker2.webp" width="352" height="247" alt=""></span>
         <span class="sticker-hit"></span>
       </button>
       <button class="sticker" type="button" data-sticker="star-colourful" data-home="stickers" style="--x:-410; --y:34%; --w:150; --phone-x:-98; --phone-y:39%; --phone-w:82; --r:-8deg" aria-label="Colourful star sticker. Drag it, or use the arrow keys, to stick it somewhere else.">
-        <span class="sticker-lift"><img src="assets/stickers-set/star-colourful.png" width="395" height="392" alt=""></span>
+        <span class="sticker-lift"><img src="assets/stickers-set/star-colourful.webp" width="330" height="327" alt=""></span>
         <span class="sticker-hit"></span>
       </button>
       <button class="sticker" type="button" data-sticker="cert-1" data-home="stickers" style="--x:375; --y:42%; --w:250; --phone-x:72; --phone-y:42%; --phone-w:136; --r:3deg" aria-label="Old computer that says hello sticker. Drag it, or use the arrow keys, to stick it somewhere else.">
-        <span class="sticker-lift"><img src="assets/stickers-set/cert-1.png" width="348" height="384" alt=""></span>
+        <span class="sticker-lift"><img src="assets/stickers-set/cert-1.webp" width="348" height="384" alt=""></span>
         <span class="sticker-hit"></span>
       </button>
       <button class="sticker" type="button" data-sticker="star-red" data-home="stickers" style="--x:-330; --y:72%; --w:210; --phone-x:-84; --phone-y:58%; --phone-w:122; --r:10deg" aria-label="Red star sticker. Drag it, or use the arrow keys, to stick it somewhere else.">
-        <span class="sticker-lift"><img src="assets/stickers-set/star-red.png" width="284" height="200" alt=""></span>
+        <span class="sticker-lift"><img src="assets/stickers-set/star-red.webp" width="284" height="200" alt=""></span>
         <span class="sticker-hit"></span>
       </button>
       <button class="sticker" type="button" data-sticker="cert-2" data-home="stickers" style="--x:-75; --y:66%; --w:150; --phone-x:88; --phone-y:66%; --phone-w:82; --r:-6deg" aria-label="Undr ctrl key sticker. Drag it, or use the arrow keys, to stick it somewhere else.">
-        <span class="sticker-lift"><img src="assets/stickers-set/cert-2.png" width="810" height="809" alt=""></span>
+        <span class="sticker-lift"><img src="assets/stickers-set/cert-2.webp" width="330" height="330" alt=""></span>
         <span class="sticker-hit"></span>
       </button>
       <button class="sticker" type="button" data-sticker="star-stack" data-home="stickers" style="--x:235; --y:80%; --w:150; --phone-x:62; --phone-y:85%; --phone-w:92; --r:-6deg" aria-label="Three stacked stars sticker. Drag it, or use the arrow keys, to stick it somewhere else.">
-        <span class="sticker-lift"><img src="assets/stickers-set/star-stack.png" width="160" height="158" alt=""></span>
+        <span class="sticker-lift"><img src="assets/stickers-set/star-stack.webp" width="160" height="158" alt=""></span>
         <span class="sticker-hit"></span>
       </button>
       <button class="sticker" type="button" data-sticker="new-sticker1" data-home="stickers" style="--x:70; --y:44%; --w:155; --phone-x:-80; --phone-y:80%; --phone-w:88; --r:7deg" aria-label="GitHub logo sticker. Drag it, or use the arrow keys, to stick it somewhere else.">
-        <span class="sticker-lift"><img src="assets/stickers-set/new-sticker1.png" width="400" height="400" alt=""></span>
+        <span class="sticker-lift"><img src="assets/stickers-set/new-sticker1.webp" width="400" height="400" alt=""></span>
         <span class="sticker-hit"></span>
       </button>
     </div>

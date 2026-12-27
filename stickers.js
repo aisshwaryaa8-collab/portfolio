@@ -44,6 +44,7 @@
   /* ---------- Where stickers are on the page ---------- */
 
   const phone = matchMedia("(max-width: 760px)");
+  const upright = matchMedia("(max-width: 640px) and (orientation: portrait)");
   const wide = matchMedia("(min-aspect-ratio: 3/2) and (min-width: 1150px)");
 
   // An element's box, measured from the page's corner.
@@ -66,7 +67,13 @@
     // ones have it under the box, beside the first folder's tab. In between, only
     // two small gaps are free: the top left corner and under the ID card.
     const star = sticker.dataset.sticker === "star-silver";
-    const box = boxOf(stage), u = box.w / 1600;
+    const box = boxOf(stage);
+    if (upright.matches) { // beside the ID card
+      const u = layer.clientWidth / 1060;
+      sticker.style.setProperty("--room", `${345 * u}px`);
+      return { x: box.x + (star ? 220 : 250) * u, y: box.y + (star ? 1560 : 1810) * u };
+    }
+    const u = box.w / 1600;
     if (wide.matches) {
       const gap = box.x + 95 * u;
       sticker.style.setProperty("--room", `${gap * (star ? .7 : .92)}px`);
